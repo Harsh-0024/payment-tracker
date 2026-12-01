@@ -277,8 +277,9 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
   return (
     <div className="ms">
       <div className="ms-bar big">
+        {/* No round + here: it only repeated "+ Add friend" below, a third + on a screen that has
+            "+ New group" and the tab bar's +. */}
         <h1>My Groups</h1>
-        <button type="button" className="ms-plus" onClick={() => setView({ t: "manage" })} aria-label="Add friends"><Ic n="plus" s={22} /></button>
       </div>
       <label className="ms-search">
         <Ic n="search" s={20} />
@@ -311,12 +312,11 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
 
       <div className="ms-sec">
         <h2>Friends</h2>
-        {/* The header's round + adds friends too, but unlabelled beside "+ New group" it read as a second new-group button. */}
         <button type="button" className="ms-link" onClick={() => setView({ t: "manage" })}>+ Add friend</button>
       </div>
       {friends.length === 0 && (
         <div className="ms-empty-card">
-          <p>No friends yet. Tap + to add someone with an invite code, QR or by name.</p>
+          <p>No friends yet. Add someone with an invite code, QR or by name.</p>
           <button type="button" className="ms-cta" onClick={() => setView({ t: "manage" })}>Add friends</button>
         </div>
       )}

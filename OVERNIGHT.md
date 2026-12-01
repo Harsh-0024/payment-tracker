@@ -527,3 +527,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/true-minus-sign
 - What: amounts you owe showed a short hyphen ("-₹120") next to the wide plus on amounts owed to you ("+₹450"), so the two signs didn't line up in Recent Activity. The Home list, the Total Balance and the Settle Up net now use a true minus sign (U+2212), the same width as the plus.
 - Checked on the iPhone (Home, Recent Activity). Lint 11 problems (unchanged), build passes.
+
+## design/chat-opener-in-tab-row
+- What: on Activity, the floating chat button sat on the payment list and covered rows' Invite, Edit and Delete (on the iPhone it hid most of the second row's actions). The payments helper now opens from an "Ask" button at the end of the Payments / Pay now row; the panel itself is unchanged. Also drops a duplicate className on the old floating button.
+- Checked on the iPhone (Activity: every row action visible; Ask opens and closes the helper). Lint 11 problems (unchanged), build passes.

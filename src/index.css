@@ -562,6 +562,8 @@ nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
    on the Profile tab. */
 .chat-fab { bottom: 20px; }
 @media (max-width: 900px) { .chat-fab { bottom: calc(104px + env(safe-area-inset-bottom)); } }
+/* The payments helper's opener on Activity: at the end of the Payments / Pay now row (ChatBot inline). */
+.seg button.chat-ask { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
 
 /* iOS Safari gives a date box its own width, wider than its card on a phone: keep it to the
    width of its column like the other fields. */

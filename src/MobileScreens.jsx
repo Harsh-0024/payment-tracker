@@ -332,7 +332,8 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
         const { list, net } = info(f);
         return (
           <button type="button" className="ms-g" key={f.id} onClick={() => { setTab("Expenses"); setView({ t: "group", id: f.id }); }}>
-            <Avs names={[f.name, "You"]} s={40} me={me} />
+            {/* Just the friend: your own avatar beside every name repeated on each row and slowed the scan. */}
+            <Avs names={[f.name]} s={40} me={me} />
             <span className="ms-g-mid">
               <b>{f.name}</b>
               <small>{list.length} expense{list.length === 1 ? "" : "s"} · <em className={netCls(net)}>{net > 0 ? `owes you ${R(net)}` : net < 0 ? `you owe ${R(-net)}` : "Settled"}</em></small>

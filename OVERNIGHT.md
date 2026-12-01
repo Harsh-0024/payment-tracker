@@ -523,3 +523,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 - The corner gear is gone; the Settings row is the one way in (src/MobileScreens.jsx). The header is now just
   the avatar, name and email.
 - Checked on the iPhone at 192.168.29.209:5182 (Profile). Lint 11 problems (baseline), build OK.
+
+## design/true-minus-sign
+- What: amounts you owe showed a short hyphen ("-₹120") next to the wide plus on amounts owed to you ("+₹450"), so the two signs didn't line up in Recent Activity. The Home list, the Total Balance and the Settle Up net now use a true minus sign (U+2212), the same width as the plus.
+- Checked on the iPhone (Home, Recent Activity). Lint 11 problems (unchanged), build passes.

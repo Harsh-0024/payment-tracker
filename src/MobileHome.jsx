@@ -42,7 +42,7 @@ export default function MobileHome({ entries, go, openEntry }) {
           <path d="M0 80c30-2 45-44 65-46s38 18 60 8 40-30 75-34v72z" />
         </svg>
         <span className="mh-bal-lbl">Total Balance</span>
-        <span className="mh-bal-amt">{net < 0 ? "-" : ""}{money(net)}</span>
+        <span className="mh-bal-amt">{net < 0 ? "\u2212" : ""}{money(net)}</span>
         <span className="mh-bal-sub">
           You get {money(youGet)} · You owe {money(youOwe)}
         </span>
@@ -82,7 +82,7 @@ export default function MobileHome({ entries, go, openEntry }) {
             </div>
             <div className="mh-row-end">
               <b className={settled ? "mut" : mine ? "pos" : "neg"}>
-                {mine ? "+" : "-"}{money(e.amount)}
+                {mine ? "+" : "\u2212"}{money(e.amount)}
               </b>
               <small>{settled ? "Settled" : e.friend}</small>
             </div>

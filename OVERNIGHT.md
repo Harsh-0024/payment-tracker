@@ -509,3 +509,10 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 - They now sit in a wrapping row with a gap between whole words, right-aligned (src/PaymentsPage.jsx
   .entry-actions, src/index.css). Same buttons, same order.
 - Checked on the iPhone at 192.168.29.209:5182 (Activity). Lint 11 problems (baseline), build OK.
+
+## design/friend-row-one-avatar
+- On Groups, every Friends row showed the friend's avatar overlapped by your own ("D"), the same letter repeated
+  down the list; it added nothing and made the names start further right.
+- Friend rows now show only the friend's avatar (src/MobileScreens.jsx). Trip groups keep their stacked
+  avatars, where you are one of several members.
+- Checked on the iPhone at 192.168.29.209:5182 (Groups). Lint 11 problems (baseline), build OK.

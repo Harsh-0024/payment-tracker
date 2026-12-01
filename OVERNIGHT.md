@@ -535,3 +535,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/groups-one-add-friend
 - What: My Groups had three + controls at once: a big round + in the header, the labelled "+ New group" / "+ Add friend" links, and the tab bar's +. The header + only repeated "+ Add friend", so it's gone; the empty-friends note no longer says "Tap +".
 - Checked on the iPhone (Groups). Lint 11 problems (unchanged), build passes.
+
+## design/phone-back-on-inner-pages
+- What: on the phone, pages outside the tab bar (Settlements, Analytics, Add expense) had no way back and no tab lit, so after Profile > Settlements you had to guess which tab you'd come from. They now have a Back arrow before the title that returns to the page they were opened from (Profile, or Home for Settle Up); the app remembers the previous page as it moves.
+- Checked on the iPhone (Profile > Settlements > Back lands on Profile). Lint 11 problems (unchanged), build passes.

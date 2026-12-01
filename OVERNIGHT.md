@@ -531,3 +531,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/chat-opener-in-tab-row
 - What: on Activity, the floating chat button sat on the payment list and covered rows' Invite, Edit and Delete (on the iPhone it hid most of the second row's actions). The payments helper now opens from an "Ask" button at the end of the Payments / Pay now row; the panel itself is unchanged. Also drops a duplicate className on the old floating button.
 - Checked on the iPhone (Activity: every row action visible; Ask opens and closes the helper). Lint 11 problems (unchanged), build passes.
+
+## design/groups-one-add-friend
+- What: My Groups had three + controls at once: a big round + in the header, the labelled "+ New group" / "+ Add friend" links, and the tab bar's +. The header + only repeated "+ Add friend", so it's gone; the empty-friends note no longer says "Tap +".
+- Checked on the iPhone (Groups). Lint 11 problems (unchanged), build passes.

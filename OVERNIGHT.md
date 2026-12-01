@@ -539,3 +539,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/phone-back-on-inner-pages
 - What: on the phone, pages outside the tab bar (Settlements, Analytics, Add expense) had no way back and no tab lit, so after Profile > Settlements you had to guess which tab you'd come from. They now have a Back arrow before the title that returns to the page they were opened from (Profile, or Home for Settle Up); the app remembers the previous page as it moves.
 - Checked on the iPhone (Profile > Settlements > Back lands on Profile). Lint 11 problems (unchanged), build passes.
+
+## fix/add-expense-opens-split
+- What: the tab bar's + (labelled "Add expense"), Home's Add Expense and Split Bill all opened the Expenses page on "Create a group", so adding an expense meant first finding the Quick split tab. The page now opens on Quick split ("New split": what, total, date, who was there, who paid), listed first; Groups is the second tab, and My Groups' "+ New group" still creates groups.
+- Checked on the iPhone (+ opens New split). Lint 11 problems (unchanged), build passes.

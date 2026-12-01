@@ -3,7 +3,9 @@ import Split from "./Split";
 import GroupsPage from "./GroupsPage";
 
 export default function SplitHub(props) {
-  const [tab, setTab] = useState("groups");
+  // "+", Add Expense and Split Bill all open this page: it starts on a new split, not on
+  // creating a group (which the Groups tab and its "+ New group" also do).
+  const [tab, setTab] = useState("quick");
 
   return (
     <>
@@ -19,10 +21,10 @@ export default function SplitHub(props) {
         }}
       >
         <div className="seg">
-          <button type="button" className={tab === "groups" ? "on" : ""}
-            onClick={() => setTab("groups")}>Groups</button>
           <button type="button" className={tab === "quick" ? "on" : ""}
             onClick={() => setTab("quick")}>Quick split</button>
+          <button type="button" className={tab === "groups" ? "on" : ""}
+            onClick={() => setTab("groups")}>Groups</button>
         </div>
         <button type="button" className="ghost hub-add" onClick={props.goFriends}>
           + Add friend

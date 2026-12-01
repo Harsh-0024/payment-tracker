@@ -516,3 +516,10 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 - Friend rows now show only the friend's avatar (src/MobileScreens.jsx). Trip groups keep their stacked
   avatars, where you are one of several members.
 - Checked on the iPhone at 192.168.29.209:5182 (Groups). Lint 11 problems (baseline), build OK.
+
+## design/profile-one-settings-entry
+- Profile had a gear in its top corner and a Settings row in its list; both opened the same Settings page, so
+  the two read as two different kinds of settings.
+- The corner gear is gone; the Settings row is the one way in (src/MobileScreens.jsx). The header is now just
+  the avatar, name and email.
+- Checked on the iPhone at 192.168.29.209:5182 (Profile). Lint 11 problems (baseline), build OK.

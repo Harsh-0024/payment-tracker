@@ -413,7 +413,7 @@ export function MobileProfile({ session, name, entries, requests, owes, go, sett
   return (
     <div className="ms">
       <div className="ms-prof">
-        <button type="button" className="ms-ib r" onClick={() => setView("settings")} aria-label="Settings"><Ic n="gear" /></button>
+        {/* No corner gear: the Settings row below opens the same page, and two ways in read as two different settings. */}
         <span className="ms-prof-av">{ini(name)}</span>
         <h1>{name}</h1>
         <small>{email}</small>

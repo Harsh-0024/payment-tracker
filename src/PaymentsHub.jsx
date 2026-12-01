@@ -18,11 +18,11 @@ export default function PaymentsHub(props) {
           onClick={() => setTab("payments")}>Payments</button>
         <button type="button" className={tab === "pay" ? "on" : ""}
           onClick={() => setTab("pay")}>Pay now</button>
+        <ChatBot inline entries={props.entries} friends={props.friends} />
       </div>
 
       {tab === "payments" ? <PaymentsPage {...props} /> : <Suspense fallback={null}><PayPage {...props} /></Suspense>}
 
-      <ChatBot entries={props.entries} friends={props.friends} />
     </>
   );
 }

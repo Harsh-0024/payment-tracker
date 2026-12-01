@@ -125,7 +125,7 @@ function answer(text, entries, friends) {
   return "Ye mujhe samajh nahi aaya.\n\n" + EXAMPLES;
 }
 
-export default function ChatBot({ entries = [], friends = [] }) {
+export default function ChatBot({ entries = [], friends = [], inline = false }) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [msgs, setMsgs] = useState([
@@ -160,13 +160,20 @@ export default function ChatBot({ entries = [], friends = [] }) {
 
   return (
     <>
-      {!open && (
+      {/* Inline: a button in the Payments / Pay now row. Floating, it sat on the payment list
+          and covered rows' Invite, Edit and Delete. */}
+      {inline && (
+        <button type="button" className="chat-ask" aria-label="Ask the payments helper" aria-expanded={open}
+          onClick={() => setOpen(!open)}>
+          <span aria-hidden="true">💬</span> Ask
+        </button>
+      )}
+      {!inline && !open && (
         <button
           type="button"
           aria-label="Open chat"
           className="chat-fab"
           onClick={() => setOpen(true)}
-          className="chat-fab"
           style={{
             position: "fixed", right: 20, zIndex: 1000,
             width: 56, height: 56, borderRadius: "50%", border: 0, cursor: "pointer",

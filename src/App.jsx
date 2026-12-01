@@ -52,6 +52,7 @@ const TITLES = {
 };
 
 const ICONS = {
+  back: <path d="M15 5l-7 7 7 7" />,
   home: <path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   users: (<><circle cx="9" cy="8" r="3.2" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17" cy="9" r="2.5" /><path d="M17 14c2.8 0 4.5 1.8 4.5 4.5" /></>),
   receipt: (<><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></>),
@@ -345,7 +346,14 @@ function ProfileMenu({ name, go }) {
 function Shell({ session }) {
   const myId = session.user.id;
   const myName = nameOfUser(session);
-  const [page, setPage] = useState("Dashboard");
+  const [page, setPageRaw] = useState("Dashboard");
+  // Where the phone's Back goes on a page outside the tab bar (Settlements from Profile or from
+  // Home's Settle Up): the page it was opened from.
+  const [backTo, setBackTo] = useState("Dashboard");
+  const setPage = (next) => {
+    if (next !== page) setBackTo(page);
+    setPageRaw(next);
+  };
   const [groupsStart, setGroupsStart] = useState(null); // a Groups view to open on arrival
   const [entries, setEntries] = useState([]);
   const [friends, setFriends] = useState([]);
@@ -496,6 +504,12 @@ function Shell({ session }) {
       <div className="mb-app">
         {page !== "Groups" && page !== "Profile" && (
         <header className="mb-top">
+          {!home && !tabs.some(([key]) => key === page) && (
+            <button type="button" className="mb-back" aria-label="Back"
+              onClick={() => { setPageRaw(backTo === page ? "Dashboard" : backTo); setBackTo("Dashboard"); }}>
+              <Icon name="back" size={22} />
+            </button>
+          )}
           <div className="mb-ttl">
             {home ? (
               <>

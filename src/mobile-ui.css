@@ -6,6 +6,9 @@ html[data-theme="dark"] .mb-app { background: radial-gradient(120% 40% at 50% 0%
 
 .mb-top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
 .mb-ttl { flex: 1; min-width: 0; }
+/* Back on a page outside the tab bar, to the page it was opened from. */
+.mb-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -6px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink, #0f1f4a); cursor: pointer; }
+.mb-back:active { background: rgba(29, 98, 240, 0.1); }
 .mb-ttl h1 { margin: 0; font-family: inherit; font-size: 26px; font-weight: 800; line-height: 1.15; color: var(--ink, #0f1f4a); letter-spacing: -0.3px; }
 .mb-ttl p { margin: 3px 0 0; font-size: 14.5px; color: var(--mut, #5b6b8f); }
 .mb-top .sp-bell { width: 44px; height: 44px; }

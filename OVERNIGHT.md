@@ -502,3 +502,10 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 - Friends now has a "+ Add friend" link beside its heading, like Trip groups' "+ New group" (src/MobileScreens.jsx).
   It opens the same Add friends screen; the header + stays as in the mockup.
 - Checked on the iPhone at 192.168.29.209:5182: the link lines up with "+ New group" and opens Add friends.
+
+## design/payment-row-actions
+- On a phone, a Payment history row's actions ("Remind · Invite · Edit · Mark settled · Delete") wrapped across
+  two or three lines with " · " dots left hanging at line ends.
+- They now sit in a wrapping row with a gap between whole words, right-aligned (src/PaymentsPage.jsx
+  .entry-actions, src/index.css). Same buttons, same order.
+- Checked on the iPhone at 192.168.29.209:5182 (Activity). Lint 11 problems (baseline), build OK.

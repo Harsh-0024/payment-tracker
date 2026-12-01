@@ -399,6 +399,14 @@ nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .entry-meta { color: var(--muted); font-size: 14px; margin-top: 3px; }
 .entry-right { text-align: right; }
 .entry-amount { font-size: 17px; font-weight: 700; }
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 14px;
+  margin-top: 2px;
+}
+.entry-actions .entry-meta { margin-top: 4px; }
 
 .del, .remind {
   background: none;

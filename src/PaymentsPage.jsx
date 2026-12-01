@@ -436,31 +436,24 @@ export default function PaymentsPage({ entries, friends, reload, setError, goFri
                 {en.paid_by === "me" ? "You paid " : `${en.friend} paid `}
                 {rupee(en.amount)}
               </div>
-              {en.paid_by === "me" && en.status !== "Settled" && (
-                <>
+              {/* The actions wrap as whole words with a gap, not " · " dots that end up at a line's end on a phone. */}
+              <div className="entry-actions">
+                {en.paid_by === "me" && en.status !== "Settled" && (
                   <button className="remind" onClick={() => remind(en)}>Remind</button>
-                  {" · "}
-                </>
-              )}
-              {canInvite && (
-                <>
-                  <button className="remind" onClick={() => invite(fr)}>Invite</button>
-                  {" · "}
-                </>
-              )}
-              {en.shared ? (
-                <span className="entry-meta">Added by {en.friend}</span>
-              ) : (
-                <>
-                  <button className="remind" onClick={() => setEditingId(en.id)}>Edit</button>
-                  {" · "}
-                  <button className="del muted" onClick={() => toggle(en)}>
-                    {en.status === "Settled" ? "Mark pending" : "Mark settled"}
-                  </button>
-                  {" · "}
-                  <button className="del" onClick={() => remove(en)}>Delete</button>
-                </>
-              )}
+                )}
+                {canInvite && <button className="remind" onClick={() => invite(fr)}>Invite</button>}
+                {en.shared ? (
+                  <span className="entry-meta">Added by {en.friend}</span>
+                ) : (
+                  <>
+                    <button className="remind" onClick={() => setEditingId(en.id)}>Edit</button>
+                    <button className="del muted" onClick={() => toggle(en)}>
+                      {en.status === "Settled" ? "Mark pending" : "Mark settled"}
+                    </button>
+                    <button className="del" onClick={() => remove(en)}>Delete</button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         );

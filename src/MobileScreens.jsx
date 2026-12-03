@@ -5,7 +5,7 @@ import { Cover } from "./DesktopHome";
 import { kindFor, hue, ini, R } from "./people";
 import GroupsPage from "./GroupsPage";
 import { myGroupBalance } from "./groupBalance";
-import { friendlyDate } from "./dates";
+import { friendlyDate, friendlyDateLower, isPastDue } from "./dates";
 
 const IC = {
   back: <path d="M15 5l-7 7 7 7" />,
@@ -225,7 +225,7 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
                 <button type="button" className="ms-row" key={e.id} onClick={() => setView({ t: "expense", id: e.id, gid: f.id })}>
                   <span className="ms-row-ic"><Ic n="receipt" s={22} /></span>
                   <span className="ms-row-mid"><b>{e.note || e.mode || "Payment"}</b><small>{e.paid_by === "me" ? "You paid" : `${f.name} paid`} · {dt(e.payment_date || e.created_at)}</small></span>
-                  <span className="ms-row-end"><b className={e.status === "Settled" ? "mut" : e.paid_by === "me" ? "pos" : "neg"}>{R(e.amount)}</b><small>{e.status === "Settled" ? "Settled" : "Pending"}</small></span>
+                  <span className="ms-row-end"><b className={e.status === "Settled" ? "mut" : e.paid_by === "me" ? "pos" : "neg"}>{R(e.amount)}</b>{/* A payment past its due date says so here too, as on Activity: a plain "Pending" hid it. */}{e.status !== "Settled" && e.due_date && isPastDue(e.due_date) ? <small className="ms-late" title={`Was due ${friendlyDateLower(e.due_date)}`}>Overdue</small> : <small>{e.status === "Settled" ? "Settled" : "Pending"}</small>}</span>
                 </button>
               ))}
             </>

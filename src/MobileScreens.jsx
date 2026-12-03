@@ -346,12 +346,9 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
   );
 }
 
-export function MobileProfile({ session, name, entries, requests, owes, go, settingsPage, dark, onTheme }) {
+export function MobileProfile({ session, name, requests, owes, go, settingsPage, dark, onTheme }) {
   const [view, setView] = useState("main");
   const email = session.user.email || session.user.phone || "";
-  const open = entries.filter((e) => e.status !== "Settled");
-  const youOwe = sumA(open.filter((e) => e.paid_by === "friend"));
-  const youGet = sumA(open.filter((e) => e.paid_by === "me"));
 
   if (view !== "main") {
     const titles = { settings: "Settings", notif: "Notifications", help: "Help & Support", about: "About SplitPay" };
@@ -418,13 +415,8 @@ export function MobileProfile({ session, name, entries, requests, owes, go, sett
         <h1>{name}</h1>
         <small>{email}</small>
       </div>
-      <button type="button" className="ms-owed" onClick={() => go("Settlements")}>
-        {/* The same summary as Home's card: it led with "You owe ₹120" while ₹1,900 was owed to you. */}
-        <span>Total Balance</span>
-        <b>{youGet - youOwe < 0 ? "\u2212" : ""}{R(Math.abs(youGet - youOwe))}</b>
-        <em>You get {R(youGet)} · You owe {R(youOwe)}</em>
-        <i><Ic n="arrow" s={18} /></i>
-      </button>
+      {/* No balance card here: it was Home's Total Balance card again, word for word, and the
+          Settlements row just below opens the same breakdown. */}
       <div className="ms-list">
         {rows.map(([ic, label, fn, badge, sw]) => (
           <button type="button" key={label} onClick={fn} {...(sw ? { role: "switch", "aria-checked": sw.on } : {})}>

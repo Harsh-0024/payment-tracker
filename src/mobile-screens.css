@@ -73,6 +73,7 @@ html[data-theme="dark"] .ms-row-ic { color: #9db8ff; }
 .ms-row-end { text-align: right; flex: 0 0 auto; }
 .ms-row-end b { font-size: 15.5px; font-weight: 800; }
 .ms .pos { color: #16a34a; } .ms .neg { color: #e11d48; } .ms .mut { color: var(--mut, #5b6b8f); }
+.ms .ms-row-end .ms-late { color: var(--owe-ink, #d11a2a); font-weight: 600; }
 .ms-sticky { position: sticky; bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 4; }
 
 .ms-split { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 16px 18px; border-radius: 16px; background: var(--tile2, #dfe9ff); color: var(--ink, #0f1f4a); font-size: 14.5px; font-weight: 700; text-align: left; }

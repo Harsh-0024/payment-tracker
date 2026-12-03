@@ -605,3 +605,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/dark-mode-chips
 - What: on the Activity tab in dark mode, the Payment history filter chips (Card / UPI / Cash / Other) kept index.css's white pill with dark text, a row of bright light-theme blobs on the dark page. Unselected chips now use the same tile surface, text colour and border as the Settings chips (.seg buttons) and the Pay now pill; the selected chip keeps the blue fill and gets the same blue glow. Uses the shell's variables, so light mode keeps its look.
 - Checked on the iPhone (dark): All is blue, the rest sit on the dark tile with readable white text. Lint 11 problems (unchanged), build OK, diff check and marker grep clean, no .env.
+
+## feature/overdue-reminders
+- What: Notifications (the phone's Profile > Notifications and the desktop bell) only listed friend requests and money you owe. A payment owed to you past its due date ("Dinner at Toit · Due 1 Dec", today 4 Dec) left it saying "You are all caught up". Now each unsettled payment you made with a due date before today shows as "Aarav owes you ₹450 / Dinner at Toit · Was due 1 Dec", oldest first, three at most (like the "You owe" reminders). They count toward the Notifications badge and the bell's dot; tapping one opens Activity, where the payment is.
+- Checked on the iPhone (dark): the Notifications badge reads 2; Meera ₹1,200 (was due 25 Nov) and Aarav ₹450 (was due 1 Dec) are listed; a tap opens Activity. Lint 11 problems (unchanged), build OK, diff check and marker grep clean, no .env.

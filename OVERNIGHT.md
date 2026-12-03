@@ -592,3 +592,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## fix/groups-search-no-inner-box
 - What: in dark mode the search on My Groups showed a darker rectangle inside its pill: dark.css paints every input #0f172a and outranked the field's own transparent background. The field is clear in both themes now, so the pill reads as one box (Activity's search was already fine).
 - Checked on the iPhone in dark mode. Lint 11 (unchanged), build ok, diff check and marker grep clean.
+
+## design/dark-popover-lifts-off-card
+- What: in dark, the Home notifications popover (under the bell) used the light theme's soft navy shadow, which vanished, so the popover blended into the blue balance card under it. Dark now gives it a deeper shadow and a faint light edge, so it clearly sits above the card.
+- Checked on the iPhone (dark, popover open over the card). Lint 11 problems (unchanged), build OK, diff check and marker grep clean, no .env.

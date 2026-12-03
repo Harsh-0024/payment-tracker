@@ -29,3 +29,9 @@ export const friendlyDateLower = (x, now) => {
   const s = friendlyDate(x, now);
   return /\d/.test(s) ? s : s.toLowerCase();
 };
+
+// Past its due date, today not counted: "Due today" isn't late yet.
+export const isPastDue = (x, now = new Date()) => {
+  const d = toDate(x);
+  return !Number.isNaN(d.getTime()) && dayStart(d) < dayStart(now);
+};

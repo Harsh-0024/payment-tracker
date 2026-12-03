@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { supabase } from "./supabaseClient";
-import { friendlyDate, friendlyDateLower } from "./dates";
+import { friendlyDate, friendlyDateLower, isPastDue } from "./dates";
 import { setTheme, useTheme } from "./theme";
 import AuthChoice, { Splash } from "./AuthChoice";
 import PaymentsHub from "./PaymentsHub";
@@ -797,9 +797,11 @@ function Friends({ friends, connections, profiles, entries, myId, reload, setErr
               </div>
               <div className="entry-meta">
                 {en.note || "No description"}
-                {en.due_date
-                  ? ` · Due ${friendlyDateLower(en.due_date)}`
-                  : ""}
+                {en.due_date && (
+                  en.status !== "Settled" && isPastDue(en.due_date)
+                    ? <span className="due-late">Was due {friendlyDateLower(en.due_date)}</span>
+                    : ` · Due ${friendlyDateLower(en.due_date)}`
+                )}
                 {en.shared ? ` · Added by ${en.friend}` : ""}
               </div>
             </div>

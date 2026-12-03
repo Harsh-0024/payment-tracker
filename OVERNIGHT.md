@@ -543,3 +543,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## fix/add-expense-opens-split
 - What: the tab bar's + (labelled "Add expense"), Home's Add Expense and Split Bill all opened the Expenses page on "Create a group", so adding an expense meant first finding the Quick split tab. The page now opens on Quick split ("New split": what, total, date, who was there, who paid), listed first; Groups is the second tab, and My Groups' "+ New group" still creates groups.
 - Checked on the iPhone (+ opens New split). Lint 11 problems (unchanged), build passes.
+
+## design/home-actions-distinct
+- What: on Home, Split Bill and Add Expense both opened the same "New split" page (as does the tab bar's +), so two of the four quick actions did the same thing. The second one is now "Add Payment" and opens Activity, which leads with "+ Add a payment" for a single friend; Split Bill still opens New split for sharing a bill among several people (src/MobileHome.jsx).
+- Checked on the iPhone (Home > Add Payment lands on Activity, Add a payment first). Lint 11 problems (unchanged), build passes.

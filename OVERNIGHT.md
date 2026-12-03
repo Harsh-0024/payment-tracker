@@ -559,3 +559,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/activity-actions-on-tap
 - What: on the phone, every payment in Activity's Payment history carried up to five action links (Remind, Invite, Edit, Mark settled, Delete), so the list read as a wall of links and each row took three or four lines. On a phone (760px and under) the actions now show only for the payment you tap, which is shaded; tapping it again closes it. Computers keep all actions showing (src/PaymentsPage.jsx, src/index.css).
 - Checked on the iPhone (Activity: list closed, then Dinner at Toit opened). Lint 11 problems (unchanged, under the 28 baseline), build passes, diff check and marker grep clean.
+
+## fix/dark-switch-shows-on
+- What: with Dark mode turned on, Profile's Dark mode switch stayed grey and read as off. The dark-theme rule for the switch's track outranked the "on" colour; it now dims only the off track, so on is the app's blue in both themes. The switch's rules were also written out twice with different sizes; the second copy is gone (src/mobile-screens.css).
+- Checked on the iPhone (Profile: Dark mode on, then off). Lint 11 problems (unchanged, under the 28 baseline), build passes, diff check and marker grep clean.

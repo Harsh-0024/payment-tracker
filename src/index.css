@@ -385,13 +385,25 @@ nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
   gap: 12px;
   padding: 16px 14px;
   margin: 0 -14px;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  border-color: var(--line);
   border-radius: 14px;
   transition: background 0.25s, transform 0.25s var(--ease);
 }
+/* The divider is its own straight line, inset to the text: a border on the rounded row curved up at both ends. */
+.entry::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  border-top: 1px solid;
+  border-top-color: inherit;
+  pointer-events: none;
+}
 .entry:hover { background: rgba(31, 107, 71, 0.06); }
-/* Rows divide each other; the last one in a card ends on the card's own edge, not a curved line. */
-.card > .entry:last-child { border-bottom: 0; }
+/* Rows divide each other; the last one in a card ends on the card's own edge. */
+.card > .entry:last-child::after { display: none; }
 .entry.settled { opacity: 0.55; }
 .row-click { cursor: pointer; }
 .row-click:hover { transform: translateX(4px); }

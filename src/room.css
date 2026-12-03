@@ -97,6 +97,7 @@
   border-radius: 18px; color: #fff;
 }
 .rm-scene .entry.settled { opacity: .55; }
+.rm-scene .entry::after { display: none; }
 .rm-scene .entry-name { color: #fff; }
 .rm-scene .pos { color: #a6f3c6; }
 .rm-scene .neg { color: #ffc2c2; }

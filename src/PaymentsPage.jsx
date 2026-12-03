@@ -93,6 +93,8 @@ function EditForm({ entry, friends, onSave, onCancel }) {
 }
 
 export default function PaymentsPage({ entries, friends, reload, setError, goFriends, myName }) {
+  // On a phone, a payment's actions (Remind, Edit, Delete...) show for the row you tap, not all at once.
+  const [openId, setOpenId] = useState(null);
   const [friend, setFriend] = useState("");
   const [newMode, setNewMode] = useState(false);
   const [newName, setNewName] = useState("");
@@ -418,7 +420,13 @@ export default function PaymentsPage({ entries, friends, reload, setError, goFri
         const fr = friends.find((f) => f.name === en.friend);
         const canInvite = !en.shared && fr && !fr.linked_user_id;
         return (
-          <div className={"entry" + (en.status === "Settled" ? " settled" : "")} key={en.id}>
+          <div
+            className={"entry" + (en.status === "Settled" ? " settled" : "") + (openId === en.id ? " is-open" : "")}
+            key={en.id}
+            onClick={(e) => {
+              if (e.target.closest("button, a, input")) return;
+              setOpenId(openId === en.id ? null : en.id);
+            }}>
             <div>
               <div className="entry-name">{en.friend}</div>
               <div className="entry-meta">

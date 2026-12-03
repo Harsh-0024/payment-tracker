@@ -407,6 +407,12 @@ nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
   margin-top: 2px;
 }
 .entry-actions .entry-meta { margin-top: 4px; }
+/* On a phone every payment carried up to five action links; they show for the payment you tap. */
+@media (max-width: 760px) {
+  .entry:has(.entry-actions) { cursor: pointer; }
+  .entry:not(.is-open) .entry-actions { display: none; }
+  .entry.is-open { background: rgba(31, 107, 71, 0.06); }
+}
 
 .del, .remind {
   background: none;

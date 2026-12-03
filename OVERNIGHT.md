@@ -555,3 +555,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/home-rows-who-owes
 - What: Home's Recent Activity named the friend twice on rows they paid ("Paid by Aarav · 25 Nov" with "Aarav" again under the amount). The left line now says who paid ("Aarav paid" / "You paid") and the small line under the amount says who owes ("You owe" / "Aarav owes"), or "Settled" (src/MobileHome.jsx).
 - Checked on the iPhone (Home). Lint 11 problems (unchanged), build passes.
+
+## design/activity-actions-on-tap
+- What: on the phone, every payment in Activity's Payment history carried up to five action links (Remind, Invite, Edit, Mark settled, Delete), so the list read as a wall of links and each row took three or four lines. On a phone (760px and under) the actions now show only for the payment you tap, which is shaded; tapping it again closes it. Computers keep all actions showing (src/PaymentsPage.jsx, src/index.css).
+- Checked on the iPhone (Activity: list closed, then Dinner at Toit opened). Lint 11 problems (unchanged, under the 28 baseline), build passes, diff check and marker grep clean.

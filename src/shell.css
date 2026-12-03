@@ -78,6 +78,11 @@ html[data-theme="dark"] .sp-shell main.sp-content { background: transparent !imp
 .sp-content .ghost { background: transparent !important; color: var(--ink) !important; border: 1px solid var(--cardline) !important; }
 .sp-content .seg button { background: var(--tile) !important; color: var(--ink) !important; border: 1px solid var(--cardline) !important; }
 .sp-content .seg button.on, .sp-content .tab.active { background: var(--pri) !important; color: #fff !important; }
+/* dark.css's older green ".seg button.on" outranks the line above in dark mode, so Settings' Dark choice
+   (and every chosen chip) turned green while Light's was blue. The shell's own blue holds in both themes. */
+html[data-theme="dark"] .sp-content .seg button.on { background: var(--pri) !important; color: #fff !important; }
+/* Its glow was glass.css's old green shadow under the blue: tint it the same blue. */
+.sp-content .seg button.on { box-shadow: 0 8px 18px rgba(29, 98, 240, 0.28) !important; }
 .sp-content .badge { background: var(--tile) !important; color: var(--pri) !important; }
 html[data-theme="dark"] .sp-ttl p, html[data-theme="dark"] .sp-hi-sub { color: var(--mut) !important; }
 

@@ -580,3 +580,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/logout-reads-as-exit
 - What: Profile's Log Out was ink on a tile the page's own colour, so it nearly vanished and read like a menu row. It is now red text on a faint red tint (the app's Delete red), with a dark-mode variant.
 - Checked on the iPhone in light mode (the Dark mode switch did not respond to a simulator tap; dark rule not seen on device). Lint 11 (unchanged), build ok, diff check and marker grep clean.
+
+## fix/dark-chosen-option-stays-blue
+- What: in dark mode the chosen option in a segmented row (Settings' Appearance "Dark", Activity's chips) turned green, because dark.css's older green rule outranked the shell's blue; Light's was blue. It is now the app's blue in both themes, and the glow under it is blue too (it was the old green shadow).
+- Checked on the iPhone in dark mode. Lint 11 (unchanged), build ok, diff check and marker grep clean.

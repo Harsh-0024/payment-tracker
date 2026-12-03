@@ -398,6 +398,8 @@ nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .entry-name { font-weight: 600; font-size: 17px; }
 .entry-meta { color: var(--muted); font-size: 14px; margin-top: 3px; }
 .entry-right { text-align: right; }
+/* The amount keeps one line; a long note beside it wraps instead ("You paid / ₹1,200" split in two). */
+.entry-amount { white-space: nowrap; }
 .entry-amount { font-size: 17px; font-weight: 700; }
 .entry-actions {
   display: flex;

@@ -571,3 +571,8 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## fix/chip-shadow-not-clipped
 - What: on Activity (phone), the active "All" chip's shadow was cut off in a hard rectangle: the scrolling chip row left 6px of room for a 16px shadow. The row now has 16px a side and 22px below, pulled back with negative margins so the chips don't move.
 - Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.
+
+## fix/activity-amount-one-line
+- What: on Activity (phone), an entry with a long note ("17 Nov · Concert tickets · Due 25 Nov") squeezed its amount onto two lines ("You paid / ₹1,200"). The amount now keeps one line and the note wraps.
+- Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.
+- Waiting list: trip-group rows on Groups show the total spent but not your own balance in the trip, as friend rows do. Needs care: the mock names you "me" in group expenses, GroupsPage uses "__me__".

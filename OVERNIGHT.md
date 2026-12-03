@@ -584,3 +584,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## fix/dark-chosen-option-stays-blue
 - What: in dark mode the chosen option in a segmented row (Settings' Appearance "Dark", Activity's chips) turned green, because dark.css's older green rule outranked the shell's blue; Light's was blue. It is now the app's blue in both themes, and the glow under it is blue too (it was the old green shadow).
 - Checked on the iPhone in dark mode. Lint 11 (unchanged), build ok, diff check and marker grep clean.
+
+## fix/settings-intro-under-its-title
+- What: the Settings page's intro ("Manage your account, payment details and QR code.") sat under the Appearance card, as if it described that card; it now follows the page title. On a phone the page also showed a "Profile" title under a bar reading "Settings"; the bar now names the page alone (the desktop Profile page keeps its title).
+- Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.

@@ -359,7 +359,8 @@ export function MobileProfile({ session, name, requests, owes, go, settingsPage,
           <h2>{titles[view]}</h2>
           <span className="ms-ib ghost" />
         </div>
-        {view === "settings" && settingsPage}
+        {/* The bar above already says "Settings": the page's own "Profile" title would contradict it. */}
+        {view === "settings" && <div className="ms-settings">{settingsPage}</div>}
         {view === "notif" && (
           <div className="ms-card">
             {requests === 0 && owes.length === 0 && <p className="ms-empty">You are all caught up.</p>}

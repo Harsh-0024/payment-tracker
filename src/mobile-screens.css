@@ -123,3 +123,6 @@ html[data-theme="dark"] .ms-sw:not(.on) { background: rgba(255, 255, 255, 0.2); 
 html[data-theme="dark"] .ms-logout { background: rgba(244, 63, 94, .14); color: #fb7185; }
 .ms-card { padding: 14px; border-radius: 20px; background: var(--card, #fff); border: 1px solid var(--cardline, #e9eefb); }
 .ms-text p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--ink, #0f1f4a); }
+
+/* Settings on a phone: the bar names the page, so the desktop page's "Profile" title is not shown twice over. */
+.ms-settings .profile-title { display: none; }

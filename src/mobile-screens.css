@@ -11,6 +11,9 @@
 
 .ms-search { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; margin: 0 0 14px; border-radius: 16px; background: var(--card, #fff); border: 1px solid var(--cardline, #e9eefb); box-shadow: 0 2px 12px rgba(0, 41, 112, 0.06); color: var(--mut, #5b6b8f); transition: border-color 0.15s, box-shadow 0.15s; }
 /* The search box was the page's own tint, so it all but vanished; now it is a card like the rows, with a ring while typing. */
+/* dark.css paints every input #0f172a and outranks the rule below, so in dark mode the field drew
+   a darker box inside the search pill. The pill is the box: the field stays clear in both themes. */
+html[data-theme="dark"] .ms-search input { background: transparent !important; }
 .ms-search:focus-within { border-color: var(--pri, #1f5fff); box-shadow: 0 0 0 3px rgba(31, 95, 255, 0.15); }
 .ms-search input { flex: 1; min-width: 0; height: 100%; border: 0 !important; outline: none; background: transparent !important; box-shadow: none !important; font-size: 16px; color: var(--ink, #0f1f4a) !important; font-family: inherit; padding: 0; margin: 0; }
 .ms-pills { display: flex; gap: 10px; margin-bottom: 16px; }

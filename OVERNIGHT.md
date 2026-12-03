@@ -567,3 +567,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/settled-rows-no-sign
 - What: on phone Home, settled rows drop the +/− sign ("₹80 Settled", not "−₹80 Settled"). A sign reads as money still owed.
 - Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.
+
+## fix/chip-shadow-not-clipped
+- What: on Activity (phone), the active "All" chip's shadow was cut off in a hard rectangle: the scrolling chip row left 6px of room for a 16px shadow. The row now has 16px a side and 22px below, pulled back with negative margins so the chips don't move.
+- Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.

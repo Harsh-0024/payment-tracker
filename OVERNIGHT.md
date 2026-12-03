@@ -588,3 +588,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## fix/settings-intro-under-its-title
 - What: the Settings page's intro ("Manage your account, payment details and QR code.") sat under the Appearance card, as if it described that card; it now follows the page title. On a phone the page also showed a "Profile" title under a bar reading "Settings"; the bar now names the page alone (the desktop Profile page keeps its title).
 - Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.
+
+## fix/groups-search-no-inner-box
+- What: in dark mode the search on My Groups showed a darker rectangle inside its pill: dark.css paints every input #0f172a and outranked the field's own transparent background. The field is clear in both themes now, so the pill reads as one box (Activity's search was already fine).
+- Checked on the iPhone in dark mode. Lint 11 (unchanged), build ok, diff check and marker grep clean.

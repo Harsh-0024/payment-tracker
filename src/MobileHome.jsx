@@ -79,14 +79,15 @@ export default function MobileHome({ entries, go, openEntry }) {
             <div className="mh-row-mid">
               <b>{e.note || e.mode || "Payment"}</b>
               <small>
-                {mine ? `You paid` : `Paid by ${e.friend}`} · {friendlyDate(e.payment_date)}
+                {mine ? "You paid" : `${e.friend} paid`} · {friendlyDate(e.payment_date)}
               </small>
             </div>
             <div className="mh-row-end">
               <b className={settled ? "mut" : mine ? "pos" : "neg"}>
                 {mine ? "+" : "\u2212"}{money(e.amount)}
               </b>
-              <small>{settled ? "Settled" : e.friend}</small>
+              {/* Who owes whom, not the friend's name again: "Paid by Aarav" sat beside "Aarav". */}
+              <small>{settled ? "Settled" : mine ? `${e.friend} owes` : "You owe"}</small>
             </div>
           </button>
         );

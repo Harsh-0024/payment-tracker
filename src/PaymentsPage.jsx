@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { supabase } from "./supabaseClient";
-import { friendlyDate, friendlyDateLower } from "./dates";
+import { friendlyDate, friendlyDateLower, isPastDue } from "./dates";
 import { getUpi, buildMessage, openWhatsApp, shareQR } from "./reminder";
 
 // After you deploy the app, put its web address here (for example "https://yourapp.vercel.app")
@@ -435,8 +435,16 @@ export default function PaymentsPage({ entries, friends, reload, setError, goFri
                   friendlyDate(en.payment_date),
                   en.mode,
                   en.note,
-                  en.due_date ? `Due ${friendlyDateLower(en.due_date)}` : "",
                 ].filter(Boolean).join(" · ")}
+                {/* A due date gone by on an open payment is said in red, in the reminders' words,
+                    not as the same grey "Due 1 Dec" it had before the day came. */}
+                {en.due_date && (() => {
+                  const late = en.status !== "Settled" && isPastDue(en.due_date);
+                  // Late, it takes a line of its own: inline it wrapped to leave a "·" ending the line above.
+                  return late
+                    ? <span className="due-late">Was due {friendlyDateLower(en.due_date)}</span>
+                    : ` · Due ${friendlyDateLower(en.due_date)}`;
+                })()}
               </div>
             </div>
             <div className="entry-right">

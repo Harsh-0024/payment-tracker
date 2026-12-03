@@ -105,3 +105,6 @@ html[data-theme="dark"] .sp-ttl p, html[data-theme="dark"] .sp-hi-sub { color: v
   .sp-bell, .sp-avatar { width: 40px; height: 40px; }
 }/* Dark: the light theme's soft navy shadow vanishes, and the popover blended into the blue balance card under it. */
 html[data-theme="dark"] .sp-pop { border-color: rgba(148, 170, 220, 0.22) !important; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4) !important; }
+
+/* An open payment past its due date: "Was due 1 Dec" on a line of its own, in the owe colour. */
+.sp-content .entry-meta .due-late { color: var(--owe-ink) !important; font-weight: 500; display: block; margin-top: 2px; }

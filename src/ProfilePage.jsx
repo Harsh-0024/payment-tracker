@@ -187,9 +187,10 @@ export default function ProfilePage({ session, profiles }) {
 
   return (
     <>
-      <h1>Profile</h1>
-      <ThemeSetting />
+      <h1 className="profile-title">Profile</h1>
+      {/* The intro belongs to the title: it sat under the Appearance card, as if it described that. */}
       <p className="sub">Manage your account, payment details and QR code.</p>
+      <ThemeSetting />
 
       <div className="card">
         <h3>Profile photo</h3>

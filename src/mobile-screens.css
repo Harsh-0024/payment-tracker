@@ -33,6 +33,7 @@ html[data-theme="dark"] .ms-avs i.ms-av-more { background: #26314d; color: #c9d6
 .ms-sec-note { margin: 0 2px 12px; font-size: 14px; color: var(--mut, #5b6b8f); }
 .ms-g-mid b { display: block; font-size: 17px; font-weight: 800; color: var(--ink, #0f1f4a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ms-g-mid small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--mut, #5b6b8f); }
+.ms-g-mid small.ms-g-bal { font-weight: 700; }
 .ms em { font-style: normal; font-weight: 700; }
 .ms em.get, .ms .get { color: #16a34a; }
 .ms em.owe, .ms .owe { color: #e11d48; }

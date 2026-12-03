@@ -547,3 +547,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/home-actions-distinct
 - What: on Home, Split Bill and Add Expense both opened the same "New split" page (as does the tab bar's +), so two of the four quick actions did the same thing. The second one is now "Add Payment" and opens Activity, which leads with "+ Add a payment" for a single friend; Split Bill still opens New split for sharing a bill among several people (src/MobileHome.jsx).
 - Checked on the iPhone (Home > Add Payment lands on Activity, Add a payment first). Lint 11 problems (unchanged), build passes.
+
+## design/profile-no-second-balance
+- What: Profile repeated Home's Total Balance card word for word (₹1,780.50, You get / You owe, arrow to Settlements), right above a Settlements row that opens the same page. The card is gone; Profile is now your name and email, then the list, and the whole page down to Log Out fits on the iPhone without scrolling. The unused sums and .ms-owed styles went with it (src/MobileScreens.jsx, src/mobile-screens.css).
+- Checked on the iPhone (Profile). Lint 11 problems (unchanged), build passes.

@@ -551,3 +551,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/profile-no-second-balance
 - What: Profile repeated Home's Total Balance card word for word (₹1,780.50, You get / You owe, arrow to Settlements), right above a Settlements row that opens the same page. The card is gone; Profile is now your name and email, then the list, and the whole page down to Log Out fits on the iPhone without scrolling. The unused sums and .ms-owed styles went with it (src/MobileScreens.jsx, src/mobile-screens.css).
 - Checked on the iPhone (Profile). Lint 11 problems (unchanged), build passes.
+
+## design/home-rows-who-owes
+- What: Home's Recent Activity named the friend twice on rows they paid ("Paid by Aarav · 25 Nov" with "Aarav" again under the amount). The left line now says who paid ("Aarav paid" / "You paid") and the small line under the amount says who owes ("You owe" / "Aarav owes"), or "Settled" (src/MobileHome.jsx).
+- Checked on the iPhone (Home). Lint 11 problems (unchanged), build passes.

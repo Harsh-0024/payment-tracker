@@ -264,11 +264,11 @@ function TopSearch({ entries, friends, go }) {
   );
 }
 
-function Bell({ requests, owes, go }) {
+function Bell({ requests, owes, overdue = [], go }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useOutside(ref, () => setOpen(false));
-  const has = requests > 0 || owes.length > 0;
+  const has = requests > 0 || owes.length > 0 || overdue.length > 0;
   function pick(page) {
     setOpen(false);
     go(page);
@@ -293,6 +293,12 @@ function Bell({ requests, owes, go }) {
             <button key={e.id} type="button" onClick={() => pick("Settlements")}>
               You owe {e.friend} {rupee(e.amount)}
               <small>{e.note || "Pending payment"} · Tap to settle</small>
+            </button>
+          ))}
+          {overdue.map((e) => (
+            <button key={e.id} type="button" onClick={() => pick("Payments")}>
+              {e.friend} owes you {rupee(e.amount)}
+              <small>{e.note ? `${e.note} · ` : ""}Was due {e.due}</small>
             </button>
           ))}
         </div>
@@ -438,6 +444,16 @@ function Shell({ session }) {
         note: f.theirs.length === 1 && -f.net === Number(f.theirs[0].amount) ? f.theirs[0].note : "Overall balance",
       }));
   })();
+  // Money owed to you past its due date: "Due 1 Dec" sat on a payment while Notifications said
+  // "You are all caught up". Oldest first, three at most, like the "You owe" reminders.
+  const overdue = (() => {
+    const t = new Date();
+    const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    return entries
+      .filter((e) => e.status !== "Settled" && e.paid_by !== "friend" && e.friend && e.due_date && e.due_date < today)
+      .sort((a, b) => a.due_date.localeCompare(b.due_date)).slice(0, 3)
+      .map((e) => ({ id: "due-" + e.id, friend: e.friend, amount: Number(e.amount) || 0, note: e.note, due: friendlyDateLower(e.due_date) }));
+  })();
   const meta = [null, ...(TITLES[page] || TITLES.Dashboard)];
   const home = page === "Dashboard";
 
@@ -520,7 +536,7 @@ function Shell({ session }) {
               <h1>{meta[1]}</h1>
             )}
           </div>
-          <Bell requests={requests} owes={owes} go={setPage} />
+          <Bell requests={requests} owes={owes} overdue={overdue} go={setPage} />
           <ProfileMenu name={myName} go={setPage} />
         </header>
         )}
@@ -568,6 +584,7 @@ function Shell({ session }) {
               entries={entries}
               requests={requests}
               owes={owes}
+              overdue={overdue}
               go={setPage}
               dark={dark}
               onTheme={() => setTheme(dark ? "light" : "dark")}
@@ -631,7 +648,7 @@ function Shell({ session }) {
         <header className="dk-top">
           <TopSearch entries={entries} friends={friends} go={setPage} />
           <div className="dk-grow" />
-          <Bell requests={requests} owes={owes} go={setPage} />
+          <Bell requests={requests} owes={owes} overdue={overdue} go={setPage} />
           <ProfileMenu name={myName} go={setPage} />
         </header>
 

@@ -355,7 +355,7 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
   );
 }
 
-export function MobileProfile({ session, name, requests, owes, go, settingsPage, dark, onTheme }) {
+export function MobileProfile({ session, name, requests, owes, overdue = [], go, settingsPage, dark, onTheme }) {
   const [view, setView] = useState("main");
   const email = session.user.email || session.user.phone || "";
 
@@ -372,7 +372,7 @@ export function MobileProfile({ session, name, requests, owes, go, settingsPage,
         {view === "settings" && <div className="ms-settings">{settingsPage}</div>}
         {view === "notif" && (
           <div className="ms-card">
-            {requests === 0 && owes.length === 0 && <p className="ms-empty">You are all caught up.</p>}
+            {requests === 0 && owes.length === 0 && overdue.length === 0 && <p className="ms-empty">You are all caught up.</p>}
             {requests > 0 && (
               <button type="button" className="ms-row" onClick={() => go("Groups")}>
                 <span className="ms-row-ic"><Ic n="bell" /></span>
@@ -384,6 +384,13 @@ export function MobileProfile({ session, name, requests, owes, go, settingsPage,
               <button type="button" className="ms-row" key={e.id} onClick={() => go("Settlements")}>
                 <span className="ms-row-ic"><Ic n="swap" /></span>
                 <span className="ms-row-mid"><b>You owe {e.friend} {R(e.amount)}</b><small>{e.note || "Pending payment"}</small></span>
+                <Ic n="chev" s={18} />
+              </button>
+            ))}
+            {overdue.map((e) => (
+              <button type="button" className="ms-row" key={e.id} onClick={() => go("Payments")}>
+                <span className="ms-row-ic"><Ic n="bell" /></span>
+                <span className="ms-row-mid"><b>{e.friend} owes you {R(e.amount)}</b><small>{e.note ? `${e.note} · ` : ""}Was due {e.due}</small></span>
                 <Ic n="chev" s={18} />
               </button>
             ))}
@@ -410,7 +417,7 @@ export function MobileProfile({ session, name, requests, owes, go, settingsPage,
     ["swap", "Settlements", () => go("Settlements")],
     ["chart", "Analytics", () => go("Analytics")],
     ["gear", "Settings", () => setView("settings")],
-    ["bell", "Notifications", () => setView("notif"), requests + owes.length || null],
+    ["bell", "Notifications", () => setView("notif"), requests + owes.length + overdue.length || null],
     // A switch, not a link: it changes the theme here and opens nothing.
     ["moon", "Dark mode", onTheme, null, { on: !!dark }],
     ["help", "Help & Support", () => setView("help")],

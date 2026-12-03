@@ -29,8 +29,10 @@ export default function MobileHome({ entries, go, openEntry }) {
   const recent = entries.slice(0, 6);
 
   const actions = [
+    // Split Bill shares one bill among several people; Add Payment records one with a single friend.
+    // Both used to open the same split page, so two of the four buttons did the same thing.
     ["split", "Split Bill", "Expenses"],
-    ["add", "Add Expense", "Expenses"],
+    ["add", "Add Payment", "Payments"],
     ["settle", "Settle Up", "Settlements"],
     ["scan", "Scan QR", "Groups"],
   ];

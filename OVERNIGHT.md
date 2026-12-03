@@ -576,3 +576,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 - What: on Activity (phone), an entry with a long note ("17 Nov · Concert tickets · Due 25 Nov") squeezed its amount onto two lines ("You paid / ₹1,200"). The amount now keeps one line and the note wraps.
 - Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.
 - Waiting list: trip-group rows on Groups show the total spent but not your own balance in the trip, as friend rows do. Needs care: the mock names you "me" in group expenses, GroupsPage uses "__me__".
+
+## design/logout-reads-as-exit
+- What: Profile's Log Out was ink on a tile the page's own colour, so it nearly vanished and read like a menu row. It is now red text on a faint red tint (the app's Delete red), with a dark-mode variant.
+- Checked on the iPhone in light mode (the Dark mode switch did not respond to a simulator tap; dark rule not seen on device). Lint 11 (unchanged), build ok, diff check and marker grep clean.

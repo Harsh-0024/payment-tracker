@@ -563,3 +563,7 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## fix/dark-switch-shows-on
 - What: with Dark mode turned on, Profile's Dark mode switch stayed grey and read as off. The dark-theme rule for the switch's track outranked the "on" colour; it now dims only the off track, so on is the app's blue in both themes. The switch's rules were also written out twice with different sizes; the second copy is gone (src/mobile-screens.css).
 - Checked on the iPhone (Profile: Dark mode on, then off). Lint 11 problems (unchanged, under the 28 baseline), build passes, diff check and marker grep clean.
+
+## design/settled-rows-no-sign
+- What: on phone Home, settled rows drop the +/− sign ("₹80 Settled", not "−₹80 Settled"). A sign reads as money still owed.
+- Checked on the iPhone. Lint 11 (unchanged), build ok, diff check and marker grep clean.

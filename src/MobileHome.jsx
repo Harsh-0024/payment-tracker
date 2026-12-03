@@ -84,7 +84,8 @@ export default function MobileHome({ entries, go, openEntry }) {
             </div>
             <div className="mh-row-end">
               <b className={settled ? "mut" : mine ? "pos" : "neg"}>
-                {mine ? "+" : "\u2212"}{money(e.amount)}
+                {/* A sign says money is still moving; once settled the amount is only a record. */}
+                {settled ? "" : mine ? "+" : "\u2212"}{money(e.amount)}
               </b>
               {/* Who owes whom, not the friend's name again: "Paid by Aarav" sat beside "Aarav". */}
               <small>{settled ? "Settled" : mine ? `${e.friend} owes` : "You owe"}</small>

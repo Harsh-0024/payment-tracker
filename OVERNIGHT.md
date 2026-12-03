@@ -596,3 +596,8 @@ No `.env` here, so the app never reaches the live Supabase project; nothing touc
 ## design/dark-popover-lifts-off-card
 - What: in dark, the Home notifications popover (under the bell) used the light theme's soft navy shadow, which vanished, so the popover blended into the blue balance card under it. Dark now gives it a deeper shadow and a faint light edge, so it clearly sits above the card.
 - Checked on the iPhone (dark, popover open over the card). Lint 11 problems (unchanged), build OK, diff check and marker grep clean, no .env.
+
+## feature/trip-row-shows-your-balance
+- What: on the phone's Groups tab, trip-group rows showed people, expenses and the total spent, but not your own side, which every friend row shows ("owes you ₹330"). A trip row now adds "You're owed ₹6,350" / "You owe …" / "All settled up" in the friend rows' words and colours (nothing until something is spent). It uses the same sum as the desktop group list: that code moved from GroupsPage.jsx into src/groupBalance.js, so a React file doesn't export helpers and lint stays at 11.
+- Closes the Waiting item from line 578 ("the mock names you "me" in group expenses, GroupsPage uses "__me__""). The mock seed now uses "__me__", and the mock renames "me" when it loads data saved by an older seed, so a phone already holding the demo is fixed too. (improve/dev-mock, not yet merged here, fixed the seed the same way; the two agree.)
+- Checked on the iPhone (dark): Goa trip reads "You're owed ₹6,350" (paid ₹9,000, share ₹2,250 + ₹400). Lint 11 problems (unchanged), build OK, diff check and marker grep clean, no .env. The mock is our own committed demo backend (src/dev/mockSupabase.js), not a borrowed file.

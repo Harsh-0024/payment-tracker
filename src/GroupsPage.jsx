@@ -3,7 +3,7 @@ import { supabase } from "./supabaseClient";
 import { friendlyDate } from "./dates";
 import { getUpi, openWhatsApp, shareQR } from "./reminder";
 
-const ME = "__me__";
+import { ME, computeBalances, myGroupBalance } from "./groupBalance";
 import { rupee } from "./people";
 const todayLocal = () => new Date().toLocaleDateString("en-CA");
 const round2 = (x) => Math.round(x * 100) / 100;
@@ -19,19 +19,6 @@ function equalShares(total, names) {
     out[nm] = (base + (i < extra ? 1 : 0)) / 100;
   });
   return out;
-}
-
-function computeBalances(names, expenses) {
-  const bal = {};
-  names.forEach((n) => (bal[n] = 0));
-  expenses.forEach((e) => {
-    bal[e.paid_by] = (bal[e.paid_by] || 0) + Number(e.amount);
-    Object.entries(e.shares).forEach(([n, s]) => {
-      bal[n] = (bal[n] || 0) - Number(s);
-    });
-  });
-  Object.keys(bal).forEach((k) => (bal[k] = round2(bal[k])));
-  return bal;
 }
 
 function suggest(bal) {
@@ -131,11 +118,7 @@ export default function GroupsPage({ friends, setError, myName, goFriends, start
   const renderRow = (g) => {
     const names = rowsOf(g.id).map((m) => m.name);
     const items = groupExpenses(g.id);
-    const meKey = meKeyOf(g);
-    const everyone = [
-      ...new Set([ME, ...names, ...items.flatMap((e) => [e.paid_by, ...Object.keys(e.shares)])]),
-    ];
-    const mine = meKey ? computeBalances(everyone, items)[meKey] || 0 : 0;
+    const mine = myGroupBalance(g, rowsOf(g.id), items, myId);
     const spent = items.filter((e) => e.kind !== "settlement").length;
     return (
       <div className="entry row-click" key={g.id} onClick={() => setOpenId(g.id)}>

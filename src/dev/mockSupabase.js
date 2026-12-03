@@ -59,11 +59,12 @@ function seed() {
       ],
       friend_groups: [{ id: groupId, user_id: me, name: "Goa trip", created_at: now() }],
       friend_group_members: ["Aarav", "Meera", "Kabir"].map((name) => ({ id: uuid(), group_id: groupId, name, created_at: now() })),
+      // The group owner is "__me__" in paid_by and shares, as GroupsPage writes it (not "me").
       friend_group_expenses: [
-        { id: uuid(), group_id: groupId, kind: "expense", title: "Villa", amount: 9000, paid_by: "me",
-          shares: { me: 2250, Aarav: 2250, Meera: 2250, Kabir: 2250 }, expense_date: day(-6), created_at: now() },
+        { id: uuid(), group_id: groupId, kind: "expense", title: "Villa", amount: 9000, paid_by: "__me__",
+          shares: { __me__: 2250, Aarav: 2250, Meera: 2250, Kabir: 2250 }, expense_date: day(-6), created_at: now() },
         { id: uuid(), group_id: groupId, kind: "expense", title: "Scooters", amount: 1600, paid_by: "Aarav",
-          shares: { me: 400, Aarav: 400, Meera: 400, Kabir: 400 }, expense_date: day(-5), created_at: now() },
+          shares: { __me__: 400, Aarav: 400, Meera: 400, Kabir: 400 }, expense_date: day(-5), created_at: now() },
       ],
       app_payments: [
         { id: uuid(), user_id: me, friend_name: "Kabir", amount: 80, method: "upi_app", status: "paid",
@@ -77,7 +78,17 @@ function seed() {
 function load() {
   try {
     const db = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (db?.tables) return db;
+    if (db?.tables) {
+      // Seeds before Dec 2026 named the group's owner "me", which the app never reads (it writes
+      // "__me__"): the owner's share of the Goa trip counted for nobody. Rename it in place.
+      let fixed = false;
+      for (const x of db.tables.friend_group_expenses || []) {
+        if (x.paid_by === "me") { x.paid_by = "__me__"; fixed = true; }
+        if (x.shares && "me" in x.shares) { x.shares.__me__ = x.shares.me; delete x.shares.me; fixed = true; }
+      }
+      if (fixed) save(db);
+      return db;
+    }
   } catch {
     // fall through to a fresh seed
   }

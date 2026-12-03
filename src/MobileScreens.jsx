@@ -4,6 +4,7 @@ import { supabase } from "./supabaseClient";
 import { Cover } from "./DesktopHome";
 import { kindFor, hue, ini, R } from "./people";
 import GroupsPage from "./GroupsPage";
+import { myGroupBalance } from "./groupBalance";
 import { friendlyDate } from "./dates";
 
 const IC = {
@@ -62,7 +63,7 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
   const [view, setView] = useState(start || { t: "list" });
   useEffect(() => { if (start) onStarted?.(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Trip groups (friend_groups) sit at the top of this tab; friends follow below.
-  const [trips, setTrips] = useState({ groups: [], members: [], items: [] });
+  const [trips, setTrips] = useState({ groups: [], members: [], items: [], myId: null });
   const [q, setQ] = useState("");
   const [pill, setPill] = useState("All");
   const [tab, setTab] = useState("Expenses");
@@ -83,13 +84,15 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
     let live = true;
     Promise.all([
       supabase.from("friend_groups").select("*").order("created_at", { ascending: false }),
-      supabase.from("friend_group_members").select("group_id, name"),
-      supabase.from("friend_group_expenses").select("group_id, amount, kind"),
-    ]).then(([g, m, x]) => {
+      supabase.from("friend_group_members").select("*"),
+      supabase.from("friend_group_expenses").select("*"),
+      supabase.auth.getSession(),
+    ]).then(([g, m, x, s]) => {
       if (!live) return;
       const err = g.error || m.error || x.error;
       if (err) { setError(err.message); return; }
-      setTrips({ groups: g.data || [], members: m.data || [], items: x.data || [] });
+      const myId = s.data?.session?.user?.id || null;
+      setTrips({ groups: g.data || [], members: m.data || [], items: x.data || [], myId });
     });
     return () => { live = false; };
   }, [onList, setError]);
@@ -260,10 +263,14 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
   const needle = q.trim().toLowerCase();
   const tripRows = trips.groups
     .map((g) => {
-      const names = trips.members.filter((m) => m.group_id === g.id).map((m) => m.name);
+      const rows = trips.members.filter((m) => m.group_id === g.id);
+      const names = rows.map((m) => m.name);
+      const all = trips.items.filter((x) => x.group_id === g.id);
       // Settlements share the table with expenses; the row counts and totals only what was spent.
-      const items = trips.items.filter((x) => x.group_id === g.id && x.kind !== "settlement");
-      return { g, names, count: items.length, total: sumA(items) };
+      const items = all.filter((x) => x.kind !== "settlement");
+      // ...but your balance counts settlements too, as on the desktop list and inside the group.
+      const mine = items.length ? myGroupBalance(g, rows, all, trips.myId) : 0;
+      return { g, names, count: items.length, total: sumA(items), mine };
     })
     .filter((r) => r.g.name.toLowerCase().includes(needle) || r.names.some((n) => n.toLowerCase().includes(needle)))
     .filter((r) => (pill === "All" ? true : pill === "Active" ? r.count > 0 : r.count === 0));
@@ -299,12 +306,14 @@ export function MobileGroups({ friends, entries, go, manage, reload, setError, m
         <p className="ms-sec-note">Split a trip or a flat with several people at once.</p>
       )}
       {trips.groups.length > 0 && tripRows.length === 0 && <p className="ms-sec-note">No trip groups match.</p>}
-      {tripRows.map(({ g, names, count, total }) => (
+      {tripRows.map(({ g, names, count, total, mine }) => (
         <button type="button" className="ms-g" key={g.id} onClick={() => setView({ t: "trip", id: g.id })}>
           <Avs names={["You", ...names]} max={3} s={34} me={me} />
           <span className="ms-g-mid">
             <b>{g.name}</b>
             <small>{names.length + 1} people · {count} expense{count === 1 ? "" : "s"}{count ? ` · ${R(total)}` : ""}</small>
+            {/* Your side of it, in the friend rows' words and colours (nothing until something is spent). */}
+            {count > 0 && <small className={"ms-g-bal " + netCls(mine)}>{netText(mine)}</small>}
           </span>
           <Ic n="chev" s={20} />
         </button>
